@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mission Asie — Session du Maître (CE2)</title>
+  <style>
+    /* Reset et base 100% autonome, compatible Safari iPadOS 14.4.1 et VPI */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #f8fafc;
+      background-color: #0b1120;
+      background-image:
+        radial-gradient(circle at 18% 20%, rgba(56, 189, 248, 0.16), transparent 45%),
+        radial-gradient(circle at 82% 80%, rgba(168, 85, 247, 0.16), transparent 50%),
+        repeating-linear-gradient(
+          45deg,
+          rgba(255, 255, 255, 0.018) 0px,
+          rgba(255, 255, 255, 0.018) 2px,
+          transparent 2px,
+          transparent 28px
+        ),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(255, 255, 255, 0.018) 0px,
+          rgba(255, 255, 255, 0.018) 2px,
+          transparent 2px,
+          transparent 28px
+        ),
+        linear-gradient(135deg, #070b14 0%, #0f172a 48%, #1e1b4b 100%);
+      overflow-x: hidden;
+    }
+
+    /* Utilitaire de masquage */
+    .hidden {
+      display: none !important;
+    }
+
+    /* Conteneur d'écran avec centrage Flexbox classique (-webkit-) */
+    .screen {
+      width: 100%;
+      min-height: 100vh;
+      padding: 24px 16px;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+    }
+
+    /* ===== ÉCRAN 1 : LOGIN ===== */
+    .login-card {
+      width: 100%;
+      max-width: 490px;
+      background: rgba(15, 23, 42, 0.80);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 26px;
+      padding: 38px 28px 32px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+    }
+
+    .avatar {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      margin: 0 auto 18px auto;
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      border: 3px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 10px 26px rgba(56, 189, 248, 0.28);
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      font-size: 40px;
+    }
+
+    .login-title {
+      font-size: 24px;
+      font-weight: 700;
+      margin: 0 0 6px 0;
+      color: #f8fafc;
+    }
+
+    .login-subtitle {
+      font-size: 14px;
+      color: #94a3b8;
+      margin: 0 0 28px 0;
+    }
+
+    /* Rangée des 5 cases colorées (sans gap, avec margin) */
+    .pin-row {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .pin-group {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-align-items: center;
+      align-items: center;
+      margin: 0 7px;
+    }
+
+    .pin-input {
+      width: 60px;
+      height: 70px;
+      border-radius: 16px;
+      border: 3px solid #64748b;
+      background: rgba(15, 23, 42, 0.90);
+      color: #ffffff;
+      font-size: 32px;
+      font-weight: 800;
+      text-align: center;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+      -webkit-transition: -webkit-transform 0.15s ease, box-shadow 0.2s ease;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .pin-input:focus {
+      -webkit-transform: translateY(-2px);
+      transform: translateY(-2px);
+    }
+
+    .pin-blue { border-color: #3b82f6; background: rgba(59, 130, 246, 0.14); }
+    .pin-blue:focus { box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.35); }
+
+    .pin-green { border-color: #22c55e; background: rgba(34, 197, 94, 0.14); }
+    .pin-green:focus { box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.35); }
+
+    .pin-yellow { border-color: #eab308; background: rgba(234, 179, 8, 0.14); }
+    .pin-yellow:focus { box-shadow: 0 0 0 4px rgba(234, 179, 8, 0.35); }
+
+    .pin-red { border-color: #ef4444; background: rgba(239, 68, 68, 0.14); }
+    .pin-red:focus { box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.35); }
+
+    .pin-purple { border-color: #a855f7; background: rgba(168, 85, 247, 0.14); }
+    .pin-purple:focus { box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.35); }
+
+    .pin-meta {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 5px;
+    }
+
+    .dot-blue { background-color: #3b82f6; }
+    .dot-green { background-color: #22c55e; }
+    .dot-yellow { background-color: #eab308; }
+    .dot-red { background-color: #ef4444; }
+    .dot-purple { background-color: #a855f7; }
+
+    .pin-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #cbd5e1;
+    }
+
+    .error-msg {
+      min-height: 24px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #fca5a5;
+      margin: 4px 0 14px 0;
+      opacity: 0;
+      -webkit-transition: opacity 0.2s ease;
+      transition: opacity 0.2s ease;
+    }
+
+    .error-msg.visible {
+      opacity: 1;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.35);
+      -webkit-transition: -webkit-transform 0.15s ease, opacity 0.2s ease;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary:hover { opacity: 0.94; }
+    .btn-primary:active { -webkit-transform: scale(0.98); transform: scale(0.98); }
+
+    .forgot-btn {
+      background: none;
+      border: none;
+      color: #93c5fd;
+      font-size: 13px;
+      font-weight: 500;
+      margin-top: 18px;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 6px 10px;
+    }
+
+    /* Animation Shake */
+    @-webkit-keyframes shake {
+      0%, 100% { -webkit-transform: translateX(0); transform: translateX(0); }
+      20%, 60% { -webkit-transform: translateX(-10px); transform: translateX(-10px); }
+      40%, 80% { -webkit-transform: translateX(10px); transform: translateX(10px); }
+    }
+    @keyframes shake {
+      0%, 100% { -webkit-transform: translateX(0); transform: translateX(0); }
+      20%, 60% { -webkit-transform: translateX(-10px); transform: translateX(-10px); }
+      40%, 80% { -webkit-transform: translateX(10px); transform: translateX(10px); }
+    }
+
+    .shake {
+      -webkit-animation: shake 0.45s ease;
+      animation: shake 0.45s ease;
+    }
+
+    /* ===== MODALE (Mot de passe oublié) ===== */
+    .modal-backdrop {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background: rgba(2, 6, 23, 0.78);
+      z-index: 60;
+      padding: 20px;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      background: #1e293b;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 22px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-box h3 {
+      margin: 0 0 12px 0;
+      font-size: 20px;
+      color: #fde047;
+    }
+
+    .modal-box p {
+      margin: 0 0 22px 0;
+      font-size: 15px;
+      line-height: 1.55;
+      color: #e2e8f0;
+    }
+
+    /* ===== ÉCRAN 2 : BUREAU DÉVERROUILLÉ ===== */
+    .desktop-screen {
+      padding-top: 72px;
+      padding-bottom: 32px;
+      position: relative;
+    }
+
+    .desktop-topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 52px;
+      background: rgba(15, 23, 42, 0.88);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      padding: 0 20px;
+      z-index: 30;
+    }
+
+    .topbar-status {
+      font-size: 14px;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .btn-lock {
+      background: rgba(239, 68, 68, 0.18);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+      border-radius: 10px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-lock:hover {
+      background: rgba(239, 68, 68, 0.30);
+    }
+
+    @-webkit-keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 18px 45px rgba(234, 179, 8, 0.22); }
+      50% { box-shadow: 0 22px 60px rgba(234, 179, 8, 0.48); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 18px 45px rgba(234, 179, 8, 0.22); }
+      50% { box-shadow: 0 22px 60px rgba(234, 179, 8, 0.48); }
+    }
+
+    .folder-btn {
+      background: rgba(15, 23, 42, 0.72);
+      border: 2px solid rgba(253, 224, 71, 0.48);
+      border-radius: 28px;
+      padding: 38px 46px;
+      cursor: pointer;
+      text-align: center;
+      color: #f8fafc;
+      -webkit-animation: pulseGlow 2.8s ease-in-out infinite;
+      animation: pulseGlow 2.8s ease-in-out infinite;
+      -webkit-transition: -webkit-transform 0.2s ease;
+      transition: transform 0.2s ease;
+    }
+
+    .folder-btn:hover {
+      -webkit-transform: translateY(-4px) scale(1.03);
+      transform: translateY(-4px) scale(1.03);
+    }
+
+    .folder-icon {
+      font-size: 92px;
+      line-height: 1;
+      display: block;
+      margin-bottom: 14px;
+    }
+
+    .folder-name {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: #fde047;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .folder-subtitle {
+      font-size: 14px;
+      color: #cbd5e1;
+      display: block;
+    }
+
+    /* ===== ÉCRAN 3 : FENÊTRE DOSSIER MISSION_ASIE ===== */
+    .window-overlay {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background: rgba(2, 6, 23, 0.80);
+      z-index: 50;
+      padding: 24px 16px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: flex-start;
+      align-items: flex-start;
+      -webkit-justify-content: center;
+      justify-content: center;
+    }
+
+    .window-card {
+      width: 100%;
+      max-width: 980px;
+      margin: auto;
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
+    }
+
+    .window-header {
+      background: rgba(30, 41, 59, 0.95);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 18px 24px;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+    }
+
+    .window-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: #fde047;
+    }
+
+    .window-body {
+      padding: 24px;
+    }
+
+    .section-heading {
+      font-size: 16px;
+      font-weight: 700;
+      color: #7dd3fc;
+      margin: 0 0 14px 0;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    /* Grille responsive avec flex-wrap et margin (sans gap) */
+    .cards-grid {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-wrap: wrap;
+      flex-wrap: wrap;
+      -webkit-justify-content: center;
+      justify-content: center;
+      margin: 0 -8px 22px -8px;
+    }
+
+    .country-card {
+      width: 30%;
+      min-width: 210px;
+      background: rgba(30, 41, 59, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin: 8px;
+      text-align: center;
+    }
+
+    .country-name {
+      font-size: 17px;
+      font-weight: 800;
+      color: #f8fafc;
+      margin-bottom: 4px;
+    }
+
+    .country-instrument {
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    .subject-card {
+      width: 46%;
+      min-width: 260px;
+      background: rgba(30, 41, 59, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-left: 4px solid #38bdf8;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 8px;
+      text-align: left;
+    }
+
+    .subject-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #f8fafc;
+      margin: 0 0 6px 0;
+    }
+
+    .subject-desc {
+      font-size: 13.5px;
+      line-height: 1.48;
+      color: #cbd5e1;
+      margin: 0;
+    }
+
+    .window-footer {
+      text-align: center;
+      padding: 18px 24px 26px;
+      border-top: 1px solid rgba(255, 255, 255, 0.10);
+    }
+
+    .btn-secondary {
+      background: #334155;
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 12px 24px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: #475569;
+    }
+
+    /* Adaptation mobiles / tablettes en mode portrait */
+    @media (max-width: 600px) {
+      .login-card { padding: 30px 18px 26px; }
+      .pin-group { margin: 0 4px; }
+      .pin-input { width: 50px; height: 60px; font-size: 26px; }
+      .country-card, .subject-card { width: 100%; min-width: 0; }
+      .window-title { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ÉCRAN 1 : LOGIN -->
+  <div class="screen" id="loginScreen">
+    <div class="login-card" id="loginCard">
+      <div class="avatar" aria-hidden="true">👨‍🏫</div>
+      <h1 class="login-title">Session : Maître — CE2</h1>
+      <p class="login-subtitle">Dossier Période 3 verrouillé</p>
+
+      <div class="pin-row" id="pinRow">
+        <div class="pin-group">
+          <input type="tel" inputmode="numeric" maxlength="1" class="pin-input pin-blue" data-index="0" aria-label="Case 1 Bleue" autocomplete="off">
+          <div class="pin-meta"><span class="dot dot-blue"></span><span class="pin-label">Bleue</span></div>
+        </div>
+        <div class="pin-group">
+          <input type="tel" inputmode="numeric" maxlength="1" class="pin-input pin-green" data-index="1" aria-label="Case 2 Verte" autocomplete="off">
+          <div class="pin-meta"><span class="dot dot-green"></span><span class="pin-label">Verte</span></div>
+        </div>
+        <div class="pin-group">
+          <input type="tel" inputmode="numeric" maxlength="1" class="pin-input pin-yellow" data-index="2" aria-label="Case 3 Jaune" autocomplete="off">
+          <div class="pin-meta"><span class="dot dot-yellow"></span><span class="pin-label">Jaune</span></div>
+        </div>
+        <div class="pin-group">
+          <input type="tel" inputmode="numeric" maxlength="1" class="pin-input pin-red" data-index="3" aria-label="Case 4 Rouge" autocomplete="off">
+          <div class="pin-meta"><span class="dot dot-red"></span><span class="pin-label">Rouge</span></div>
+        </div>
+        <div class="pin-group">
+          <input type="tel" inputmode="numeric" maxlength="1" class="pin-input pin-purple" data-index="4" aria-label="Case 5 Violette" autocomplete="off">
+          <div class="pin-meta"><span class="dot dot-purple"></span><span class="pin-label">Violette</span></div>
+        </div>
+      </div>
+
+      <div class="error-msg" id="errorMsg">Code incorrect ! Vérifiez vos 5 couleurs au tableau.</div>
+
+      <button type="button" class="btn-primary" id="unlockBtn">Déverrouiller la session</button>
+      <br>
+      <button type="button" class="forgot-btn" id="forgotBtn">Mot de passe oublié ?</button>
+    </div>
+  </div>
+
+  <!-- MODALE HUMORISTIQUE -->
+  <div class="modal-backdrop hidden" id="hintModal" role="dialog" aria-modal="true" aria-labelledby="hintTitle">
+    <div class="modal-box">
+      <h3 id="hintTitle">Indice de sécurité</h3>
+      <p>
+        Indice de sécurité : C'est facile, tu as caché les indices dans les 5 enveloppes de couleur avant les vacances ! (Et non, je ne te donnerai pas le code, tes élèves doivent le mériter 😉)
+      </p>
+      <button type="button" class="btn-primary" id="closeModalBtn">Fermer</button>
+    </div>
+  </div>
+
+  <!-- ÉCRAN 2 : BUREAU DÉVERROUILLÉ -->
+  <div class="screen desktop-screen hidden" id="desktopScreen">
+    <div class="desktop-topbar">
+      <span class="topbar-status">Session du Maître — Déverrouillée</span>
+      <button type="button" class="btn-lock" id="lockBtn">Verrouiller</button>
+    </div>
+
+    <button type="button" class="folder-btn" id="openFolderBtn">
+      <span class="folder-icon" aria-hidden="true">📁</span>
+      <span class="folder-name">MISSION_ASIE</span>
+      <span class="folder-subtitle">Cliquez pour ouvrir le programme de la Période 3</span>
+    </button>
+  </div>
+
+  <!-- ÉCRAN 3 : FENÊTRE DOSSIER MISSION_ASIE -->
+  <div class="window-overlay hidden" id="folderWindow" role="dialog" aria-modal="true" aria-labelledby="folderWindowTitle">
+    <div class="window-card">
+      <div class="window-header">
+        <h2 class="window-title" id="folderWindowTitle">Programme de la Période 3 — À la découverte de l'Asie plurielle</h2>
+        <button type="button" class="btn-secondary" id="closeFolderTopBtn">Fermer</button>
+      </div>
+
+      <div class="window-body">
+        <h3 class="section-heading">Pays étudiés & instruments typiques</h3>
+        <div class="cards-grid">
+          <div class="country-card">
+            <div class="country-name">Inde</div>
+            <div class="country-instrument">Instruments : sitar, tabla</div>
+          </div>
+          <div class="country-card">
+            <div class="country-name">Japon</div>
+            <div class="country-instrument">Instruments : taiko, koto</div>
+          </div>
+          <div class="country-card">
+            <div class="country-name">Chine</div>
+            <div class="country-instrument">Instruments : erhu, guzheng</div>
+          </div>
+          <div class="country-card">
+            <div class="country-name">Thaïlande</div>
+            <div class="country-instrument">Instrument : ranat ek</div>
+          </div>
+          <div class="country-card">
+            <div class="country-name">Corée du Sud</div>
+            <div class="country-instrument">Instrument : gayageum</div>
+          </div>
+          <div class="country-card">
+            <div class="country-name">Indonésie</div>
+            <div class="country-instrument">Instrument : gamelan</div>
+          </div>
+        </div>
+
+        <h3 class="section-heading">Programme synthétique par matière</h3>
+        <div class="cards-grid">
+          <div class="subject-card">
+            <h4 class="subject-title">Français</h4>
+            <p class="subject-desc">Révisions accords du GN &amp; présent, lecture suivie (« La Grande Vague », « Les Dragons de la Muraille de Chine »), écriture de carnet de voyage.</p>
+          </div>
+          <div class="subject-card">
+            <h4 class="subject-title">Mathématiques</h4>
+            <p class="subject-desc">Multiplication &amp; tables, résolution de problèmes, ceintures de calcul mental, grandeurs et mesures.</p>
+          </div>
+          <div class="subject-card">
+            <h4 class="subject-title">Questionner le monde</h4>
+            <p class="subject-desc">Se repérer sur le planisphère, découvrir la diversité culturelle et géographique de l'Asie (pays, drapeaux, paysages, habitats).</p>
+          </div>
+          <div class="subject-card">
+            <h4 class="subject-title">Anglais</h4>
+            <p class="subject-desc">Couleurs, animaux d'Asie, se présenter et exprimer ses émotions.</p>
+          </div>
+          <div class="subject-card">
+            <h4 class="subject-title">Éducation musicale</h4>
+            <p class="subject-desc">Rituel « 1 son, 1 pays d'Asie » (écoute à l'aveugle, cordes / vents / percussions) et jeux rythmiques.</p>
+          </div>
+          <div class="subject-card">
+            <h4 class="subject-title">Arts plastiques</h4>
+            <p class="subject-desc">Calligraphie, origami et motifs traditionnels d'Asie (mandalas, estampes, lanternes).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="window-footer">
+        <button type="button" class="btn-secondary" id="closeFolderBtn">Fermer le dossier</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var CORRECT_CODE = "38427";
+
+      var loginScreen = document.getElementById("loginScreen");
+      var desktopScreen = document.getElementById("desktopScreen");
+      var folderWindow = document.getElementById("folderWindow");
+      var pinRow = document.getElementById("pinRow");
+      var inputs = document.querySelectorAll(".pin-input");
+      var errorMsg = document.getElementById("errorMsg");
+
+      var unlockBtn = document.getElementById("unlockBtn");
+      var forgotBtn = document.getElementById("forgotBtn");
+      var hintModal = document.getElementById("hintModal");
+      var closeModalBtn = document.getElementById("closeModalBtn");
+
+      var lockBtn = document.getElementById("lockBtn");
+      var openFolderBtn = document.getElementById("openFolderBtn");
+      var closeFolderBtn = document.getElementById("closeFolderBtn");
+      var closeFolderTopBtn = document.getElementById("closeFolderTopBtn");
+
+      // Navigation fluide entre les 5 cases (chiffre suivant / Backspace / Entrée)
+      for (var i = 0; i < inputs.length; i++) {
+        (function (index) {
+          inputs[index].addEventListener("input", function () {
+            var digit = this.value.replace(/[^0-9]/g, "");
+            this.value = digit.slice(0, 1);
+            errorMsg.classList.remove("visible");
+
+            if (this.value.length === 1 && index < inputs.length - 1) {
+              inputs[index + 1].focus();
+            }
+          });
+
+          inputs[index].addEventListener("keydown", function (e) {
+            var key = e.key || e.keyCode;
+            if ((key === "Backspace" || key === 8) && this.value === "" && index > 0) {
+              inputs[index - 1].focus();
+            }
+            if (key === "Enter" || key === 13) {
+              checkCode();
+            }
+          });
+
+          inputs[index].addEventListener("focus", function () {
+            this.select();
+          });
+        })(i);
+      }
+
+      // Vérification du code 38427
+      function checkCode() {
+        var entered = "";
+        for (var j = 0; j < inputs.length; j++) {
+          entered += inputs[j].value;
+        }
+
+        if (entered === CORRECT_CODE) {
+          errorMsg.classList.remove("visible");
+          loginScreen.classList.add("hidden");
+          desktopScreen.classList.remove("hidden");
+        } else {
+          errorMsg.classList.add("visible");
+          pinRow.classList.remove("shake");
+          void pinRow.offsetWidth;
+          pinRow.classList.add("shake");
+        }
+      }
+
+      unlockBtn.addEventListener("click", checkCode);
+
+      // Modale "Mot de passe oublié ?"
+      forgotBtn.addEventListener("click", function () {
+        hintModal.classList.remove("hidden");
+      });
+
+      closeModalBtn.addEventListener("click", function () {
+        hintModal.classList.add("hidden");
+      });
+
+      hintModal.addEventListener("click", function (e) {
+        if (e.target === hintModal) {
+          hintModal.classList.add("hidden");
+        }
+      });
+
+      // Verrouiller la session (retour à l'écran de login)
+      lockBtn.addEventListener("click", function () {
+        for (var k = 0; k < inputs.length; k++) {
+          inputs[k].value = "";
+        }
+        errorMsg.classList.remove("visible");
+        folderWindow.classList.add("hidden");
+        desktopScreen.classList.add("hidden");
+        loginScreen.classList.remove("hidden");
+        inputs[0].focus();
+      });
+
+      // Ouvrir / Fermer le dossier MISSION_ASIE
+      openFolderBtn.addEventListener("click", function () {
+        folderWindow.classList.remove("hidden");
+      });
+
+      function closeFolder() {
+        folderWindow.classList.add("hidden");
+      }
+
+      closeFolderBtn.addEventListener("click", closeFolder);
+      closeFolderTopBtn.addEventListener("click", closeFolder);
+
+      folderWindow.addEventListener("click", function (e) {
+        if (e.target === folderWindow) {
+          closeFolder();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
